@@ -3,9 +3,9 @@ import { DefenseCore } from '../services/core/security/DefenseCore';
 
 export function useDefense() {
   const [defenseStatus, setDefenseStatus] = useState<{
-    activeDefenses: number;
-    totalStrength: number;
-    integrityLevel: number;
+    layers: { id: string; name: string; level: number; active: boolean }[];
+    integrity: number;
+    lastValidated: string;
   } | null>(null);
 
   const [error, setError] = useState<string | null>(null);

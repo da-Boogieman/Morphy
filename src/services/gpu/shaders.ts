@@ -1,4 +1,4 @@
-export function initializeShaders(device: any): Promise<void> {
+export function initializeShaders(_device: any): Promise<void> {
   return Promise.resolve();
 }
 

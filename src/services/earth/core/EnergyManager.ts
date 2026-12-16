@@ -1,10 +1,9 @@
-import { EarthMetrics, LayerData } from '../../../types/earth';
+import { EarthMetrics } from '../../../types/earth';
 import { ResonanceManager } from './ResonanceManager';
 
 export class EnergyManager {
   private resonanceManager: ResonanceManager;
   private energyLevels: Map<string, EarthMetrics> = new Map();
-  private readonly baseFrequency = 7.83; // Schumann resonance
 
   constructor() {
     this.resonanceManager = new ResonanceManager();

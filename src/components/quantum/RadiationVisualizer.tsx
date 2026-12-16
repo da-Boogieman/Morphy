@@ -1,4 +1,3 @@
-import React from 'react';
 import { useQuantumRadiation } from '../../hooks/useQuantumRadiation';
 
 export function RadiationVisualizer() {
@@ -17,8 +16,8 @@ export function RadiationVisualizer() {
         <div>
           <h3 className="text-lg font-semibold mb-2">Intensity Distribution</h3>
           <div className="grid grid-cols-32 gap-px bg-gray-800 p-1 rounded">
-            {visualization.intensityMap.map((row, i) =>
-              row.map((intensity, j) => (
+            {visualization.intensityMap.map((row: number[], i: number) =>
+              row.map((intensity: number, j: number) => (
                 <div
                   key={`${i}-${j}`}
                   className="w-2 h-2 rounded-sm"
@@ -36,8 +35,8 @@ export function RadiationVisualizer() {
         <div>
           <h3 className="text-lg font-semibold mb-2">Phase Distribution</h3>
           <div className="grid grid-cols-32 gap-px bg-gray-800 p-1 rounded">
-            {visualization.phaseMap.map((row, i) =>
-              row.map((phase, j) => (
+            {visualization.phaseMap.map((row: number[], i: number) =>
+              row.map((phase: number, j: number) => (
                 <div
                   key={`${i}-${j}`}
                   className="w-2 h-2 rounded-sm"

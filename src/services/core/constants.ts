@@ -1,0 +1,4 @@
+export const NATURAL_HARMONIC_FREQUENCY = 432;
+export const LOVE_FREQUENCY = 528;
+export const DEFAULT_COHERENCE_THRESHOLD = 0.95;
+export const DEFAULT_MAX_NODES = 32;

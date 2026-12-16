@@ -1,4 +1,3 @@
-import React from 'react';
 import { useSystem } from '../../../context/SystemContext';
 
 interface MetricCardProps {

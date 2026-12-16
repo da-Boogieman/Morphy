@@ -29,3 +29,43 @@ export interface GroundingNode {
   metrics: EarthMetrics;
   connection: EarthConnection;
 }
+export interface PowerStructure {
+  id: string;
+  name: string;
+  type: string;
+  location: {
+    latitude: number;
+    longitude: number;
+    altitude: number;
+  };
+  frequency: number;
+  power: number;
+  alignment: string;
+}
+
+export interface PowerNode {
+  id: string;
+  type: string;
+  power: number;
+  frequency: number;
+  connections: string[];
+}
+
+export interface EnergyGrid {
+  totalPower: number;
+  frequency: number;
+  nodes: PowerNode[];
+  connections: {
+    from: string;
+    to: string;
+    strength: number;
+  }[];
+}
+
+export interface LayLine {
+  id: string;
+  nodes: string[];
+  power: number;
+  frequency: number;
+  type: string;
+}

@@ -1,8 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { SanctuaryCore } from '../../services/admin/SanctuaryCore';
 import { MeditationSpace } from './MeditationSpace';
-import { AkashicCore } from '../../services/akashic/AkashicCore';
-import { CosmicPeaceCore } from '../../services/cosmic/CosmicPeaceCore';
 
 export function SanctuaryConsole() {
   const [timeDialation, setTimeDialation] = useState(0);
@@ -11,8 +9,6 @@ export function SanctuaryConsole() {
   const [isEditing, setIsEditing] = useState(false);
   
   const sanctuary = SanctuaryCore.getInstance();
-  const akashic = AkashicCore.getInstance();
-  const cosmic = CosmicPeaceCore.getInstance();
 
   useEffect(() => {
     initializeSanctuary();

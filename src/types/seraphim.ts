@@ -1,3 +1,17 @@
+export interface Block {
+  id: string;
+  timestamp: number;
+  previousHash: string;
+  hash: string;
+  data: {
+    quantumStates: string[];
+    measurements: number[];
+    entanglementMap: Record<string, number>;
+  };
+  nonce: number;
+  difficulty: number;
+}
+
 export interface EnergyMetrics {
   natural: number;
   cosmic: number;

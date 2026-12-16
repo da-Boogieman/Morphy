@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { WalletBalance } from './WalletBalance';
 import { WalletCard } from './WalletCard';
 import { WalletActions } from './WalletActions';

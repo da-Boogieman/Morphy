@@ -5,7 +5,7 @@ import { DefenseCore } from '../services/core/security/DefenseCore';
 
 export function useSystem() {
   const [isInitialized, setIsInitialized] = useState(false);
-  const [systemState, setSystemState] = useState(null);
+  const [systemState] = useState(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {

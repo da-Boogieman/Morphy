@@ -74,10 +74,13 @@ export class AkashicCore {
 
     return results.map(result => ({
       id: result.vector.id,
-      content: result.vector.metadata.content,
-      type: result.vector.metadata.type,
+      content: result.vector.metadata?.content ?? '',
+      type: result.vector.metadata?.type ?? 'knowledge',
       relevance: result.score * consciousState.coherence,
-      path: result.path
+      path: result.path,
+      timestamp: result.vector.metadata?.timestamp ?? Date.now(),
+      frequency: result.vector.metadata?.frequency ?? query.frequency ?? 0,
+      metadata: result.vector.metadata
     }));
   }
 }

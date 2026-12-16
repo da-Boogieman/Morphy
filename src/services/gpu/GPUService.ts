@@ -1,14 +1,12 @@
-import { GPUDevice, GPUTask } from '../../types/gpu';
+import type { GPUDevice as GPUDeviceSpec, GPUTask } from '../../types/gpu';
 import { initializeShaders } from './shaders';
 import { createPipeline } from './pipeline';
 
 export class GPUService {
-  private device: GPUAdapter | null = null;
-  private context: GPUCanvasContext | null = null;
+  private device: GPUDevice | null = null;
   private pipeline: GPUComputePipeline | null = null;
-  private taskQueue: GPUTask[] = [];
 
-  async initialize(): Promise<GPUDevice> {
+  async initialize(): Promise<GPUDeviceSpec> {
     if (!navigator.gpu) {
       throw new Error('WebGPU not supported');
     }
@@ -18,9 +16,10 @@ export class GPUService {
       throw new Error('No GPU adapter found');
     }
 
-    this.device = await adapter.requestDevice();
-    await initializeShaders(this.device);
-    this.pipeline = await createPipeline(this.device);
+    const device = await adapter.requestDevice();
+    this.device = device;
+    await initializeShaders(device);
+    this.pipeline = await createPipeline(device);
 
     return {
       id: crypto.randomUUID(),
@@ -32,10 +31,10 @@ export class GPUService {
         pipelineStatisticsQuery: adapter.features.has('pipeline-statistics-query')
       },
       limits: {
-        maxComputeWorkgroupsPerDimension: this.device.limits.maxComputeWorkgroupsPerDimension,
-        maxComputeInvocationsPerWorkgroup: this.device.limits.maxComputeInvocationsPerWorkgroup,
-        maxStorageBufferBindingSize: this.device.limits.maxStorageBufferBindingSize,
-        maxUniformBufferBindingSize: this.device.limits.maxUniformBufferBindingSize
+        maxComputeWorkgroupsPerDimension: device.limits.maxComputeWorkgroupsPerDimension,
+        maxComputeInvocationsPerWorkgroup: device.limits.maxComputeInvocationsPerWorkgroup,
+        maxStorageBufferBindingSize: device.limits.maxStorageBufferBindingSize,
+        maxUniformBufferBindingSize: device.limits.maxUniformBufferBindingSize
       },
       status: 'ready'
     };

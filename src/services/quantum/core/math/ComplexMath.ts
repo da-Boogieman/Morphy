@@ -1,4 +1,4 @@
-import { Complex } from '../../types/base';
+import { Complex } from '../types/base';
 
 export class ComplexMath {
   static add(a: Complex, b: Complex): Complex {

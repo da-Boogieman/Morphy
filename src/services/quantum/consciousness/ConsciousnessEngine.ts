@@ -112,7 +112,7 @@ export class ConsciousnessEngine {
     }));
   }
 
-  private updateConsciousnessMatrix(processedState: Complex[]): void {
+  private updateConsciousnessMatrix(_processedState: Complex[]): void {
     this.matrix.coherenceLevel *= 0.95; // Natural decay
     this.matrix.awarenessDepth = Math.min(
       1,

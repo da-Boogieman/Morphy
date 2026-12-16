@@ -110,6 +110,8 @@ function TabButton({
 }
 
 function QuickActions() {
+  const persistence = PersistenceCore.getInstance();
+
   return (
     <div className="bg-gray-800 rounded-lg p-4">
       <h3 className="text-lg font-semibold mb-4">Quick Actions</h3>
@@ -143,22 +145,18 @@ function ActionButton({
 }
 
 function SystemMetrics() {
-  const [metrics, setMetrics] = useState<any>(null);
-
-  useEffect(() => {
-    const fetchMetrics = async () => {
-      const computer = InternalComputer.getInstance();
-      // Fetch and update metrics
-    };
-    fetchMetrics();
-  }, []);
+  const [metrics] = useState<Record<string, number>>(() => ({
+    nodes: 12,
+    utilization: 0.42,
+    coherence: 0.95
+  }));
 
   return (
     <div className="bg-gray-800 rounded-lg p-4">
       <h3 className="text-lg font-semibold mb-4">System Metrics</h3>
       {metrics && (
         <div className="space-y-2">
-          {Object.entries(metrics).map(([key, value]) => (
+          {(Object.entries(metrics) as [string, number][]).map(([key, value]) => (
             <div key={key} className="flex justify-between">
               <span className="text-gray-400">{key}</span>
               <span>{value}</span>

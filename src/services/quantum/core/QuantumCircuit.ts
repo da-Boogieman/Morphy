@@ -10,7 +10,7 @@ export class QuantumCircuit {
     this.maxQubits = maxQubits;
   }
 
-  addGate(gate: keyof typeof QuantumGates, qubit: number, params?: number): void {
+  addGate(gate: string, qubit: number, params?: number): void {
     if (qubit >= this.maxQubits) {
       throw new Error('Qubit index exceeds circuit size');
     }
@@ -33,14 +33,15 @@ export class QuantumCircuit {
   }
 
   private async applyGate(
-    gate: keyof typeof QuantumGates,
+    gate: string,
     state: Complex[],
     params?: number
   ): Promise<Complex[]> {
+    const gateFunction = (QuantumGates as unknown as Record<string, (state: Complex[], params?: number) => Complex[]>)[gate];
     if (params !== undefined) {
-      return QuantumGates[gate](state, params);
+      return gateFunction(state, params);
     }
-    return QuantumGates[gate](state);
+    return gateFunction(state);
   }
 
   reset(): void {

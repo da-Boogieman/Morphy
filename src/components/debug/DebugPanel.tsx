@@ -1,4 +1,3 @@
-import React from 'react';
 import { useDebug } from '../../hooks/useDebug';
 import { useSystem } from '../../context/SystemContext';
 

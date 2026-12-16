@@ -1,4 +1,3 @@
-import React from 'react';
 import { useSkeletonKey } from '../../../hooks/useSkeletonKey';
 
 interface InheritanceKeyProps {
@@ -9,12 +8,13 @@ interface InheritanceKeyProps {
 
 export function InheritanceKey({ childId, birthdate, name }: InheritanceKeyProps) {
   const { generateKey } = useSkeletonKey();
-  
+
   const generateInheritanceKey = async () => {
-    // Create unique quantum signature using birthdate
     const signature = await generateKey(`${childId}-${birthdate}`);
     return signature;
   };
+
+  void generateInheritanceKey;
 
   return (
     <div className="p-4 bg-purple-900/20 rounded-lg backdrop-blur-sm">

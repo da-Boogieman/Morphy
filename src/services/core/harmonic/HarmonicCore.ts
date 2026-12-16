@@ -28,6 +28,24 @@ export class HarmonicCore {
     return HarmonicCore.instance;
   }
 
+  async harmonize(purpose: string): Promise<{
+    harmony: number;
+    resonance: number;
+    frequency: number;
+    stability: number;
+    harmonics: number[];
+  }> {
+    const result = await this.harmonizeSystem(purpose);
+
+    return {
+      harmony: result.stability,
+      resonance: result.resonance,
+      frequency: result.frequency,
+      stability: result.stability,
+      harmonics: result.harmonics
+    };
+  }
+
   async harmonizeSystem(purpose: string): Promise<{
     frequency: number;
     resonance: number;

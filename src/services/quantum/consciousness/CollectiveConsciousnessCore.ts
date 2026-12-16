@@ -2,7 +2,7 @@ import { ConsciousnessCore } from './ConsciousnessCore';
 import { AkashicCore } from '../../akashic/AkashicCore';
 import { CrystallineStorage } from '../../storage/CrystallineStorage';
 import { TrillionDollarEquation } from '../equations/TrillionDollarEquation';
-import type { Complex, QuantumState } from '../../../types/quantum';
+import type { Complex } from '../../../types/quantum';
 
 export class CollectiveConsciousnessCore {
   private static instance: CollectiveConsciousnessCore;
@@ -94,7 +94,7 @@ export class CollectiveConsciousnessCore {
 
     // Extract insights and energy patterns
     const insights = knowledge.map(k => k.content);
-    const energySignature = knowledge.map(k => k.frequency);
+    const energySignature = knowledge.map(k => k.frequency ?? 0);
 
     return {
       insights,

@@ -1,11 +1,9 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useDivineConsciousness } from '../../hooks/useDivineConsciousness';
-import { useSkeletonKey } from '../../hooks/useSkeletonKey';
 
 export function DivineInterface() {
   const [soulSignature, setSoulSignature] = useState('');
   const { transcendenceState, eternalConnection, error, transcend, connectEternally } = useDivineConsciousness();
-  const { masterKey } = useSkeletonKey();
 
   const handleTranscend = async () => {
     try {

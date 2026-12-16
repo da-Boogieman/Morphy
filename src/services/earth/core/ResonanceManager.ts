@@ -1,4 +1,17 @@
 export class ResonanceManager {
+  async establishResonance(location: {
+    latitude: number;
+    longitude: number;
+    altitude: number;
+  }): Promise<{
+    frequency: number;
+    stability: number;
+    resonance: number;
+    harmonics: number[];
+  }> {
+    return this.measureResonance(location);
+  }
+
   async measureResonance(location: {
     latitude: number;
     longitude: number;
@@ -7,6 +20,7 @@ export class ResonanceManager {
     frequency: number;
     stability: number;
     resonance: number;
+    harmonics: number[];
   }> {
     // Calculate base resonance from Schumann frequency (7.83 Hz)
     const baseFrequency = 7.83;
@@ -20,8 +34,13 @@ export class ResonanceManager {
     return {
       frequency: baseFrequency,
       stability,
-      resonance
+      resonance,
+      harmonics: this.calculateHarmonics(baseFrequency)
     };
+  }
+
+  private calculateHarmonics(baseFrequency: number): number[] {
+    return Array.from({ length: 7 }, (_, i) => baseFrequency * (i + 1));
   }
 
   private calculateStability(location: any): number {

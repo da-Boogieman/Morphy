@@ -1,6 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { MorphyCore } from '../services/core/MorphyCore';
-import { FailsafeCore } from '../services/core/failsafe/FailsafeCore';
 import { DefenseCore } from '../services/core/security/DefenseCore';
 
 interface SystemContextType {
@@ -13,12 +12,11 @@ interface SystemContextType {
 const SystemContext = createContext<SystemContextType | undefined>(undefined);
 
 export function SystemProvider({ children }: { children: React.ReactNode }) {
-  const [systemState, setSystemState] = useState(null);
-  const [isEmergencyMode, setIsEmergencyMode] = useState(false);
-  const [defenseStatus, setDefenseStatus] = useState(null);
+  const [systemState, setSystemState] = useState<any>(null);
+  const [isEmergencyMode] = useState(false);
+  const [defenseStatus, setDefenseStatus] = useState<any>(null);
 
   const morphyCore = MorphyCore.getInstance();
-  const failsafe = FailsafeCore.getInstance();
   const defense = DefenseCore.getInstance();
 
   useEffect(() => {

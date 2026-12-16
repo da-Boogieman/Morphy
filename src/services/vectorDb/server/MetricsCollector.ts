@@ -60,7 +60,7 @@ export class MetricsCollector {
     }
   }
 
-  private updateErrorMetrics(event: MetricEvent): void {
+  private updateErrorMetrics(_event: MetricEvent): void {
     this.metrics.requests.failed++;
   }
 

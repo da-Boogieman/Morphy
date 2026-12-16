@@ -20,7 +20,7 @@ export class ErrorHandlingCore {
   }
 
   private setupErrorHandlers(): void {
-    window.onerror = (message, source, lineno, colno, error) => {
+    window.onerror = (message, _source, _lineno, _colno, error) => {
       this.handleError(error || message);
     };
 

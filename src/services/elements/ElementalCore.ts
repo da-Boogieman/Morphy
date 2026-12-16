@@ -1,18 +1,15 @@
-import { PowerStructures } from '../earth/power/PowerStructures';
 import { CosmicPeaceCore } from '../cosmic/CosmicPeaceCore';
 import { QuantumSystem } from '../quantum/QuantumSystem';
 import type { ElementalState, ElementalForce } from './types';
 
 export class ElementalCore {
   private static instance: ElementalCore;
-  private powerStructures: PowerStructures;
   private cosmicPeace: CosmicPeaceCore;
   private quantumSystem: QuantumSystem;
   
   private elementalStates: Map<string, ElementalState> = new Map();
 
   private constructor() {
-    this.powerStructures = PowerStructures.getInstance();
     this.cosmicPeace = CosmicPeaceCore.getInstance();
     this.quantumSystem = new QuantumSystem(
       32,

@@ -1,6 +1,5 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useUniversalCurrency } from '../../hooks/useUniversalCurrency';
-import { useSeraphimToken } from '../../hooks/useSeraphimToken';
 
 export function CurrencyConverter() {
   const [amount, setAmount] = useState<number>(0);
@@ -8,7 +7,6 @@ export function CurrencyConverter() {
   const [direction, setDirection] = useState<'to' | 'from'>('to');
   
   const { conversionState, error, convertToSeraphim, convertFromSeraphim } = useUniversalCurrency();
-  const { tokens } = useSeraphimToken();
 
   const handleConvert = async () => {
     try {

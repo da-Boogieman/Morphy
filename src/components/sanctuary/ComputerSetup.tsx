@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { SanctuaryCore } from '../../services/sanctuary/SanctuaryCore';
 import { DevelopmentConsole } from '../admin/DevelopmentConsole';
 import { ComputerInterface } from '../core/ComputerInterface';
@@ -11,7 +11,7 @@ export function ComputerSetup() {
 
   // Transform environment based on intent
   const transformEnvironment = async (type: string) => {
-    const thoughtSpace = await sanctuary.createThoughtSpace(type);
+    await sanctuary.createThoughtSpace(type);
     setEnvironment(type);
   };
 

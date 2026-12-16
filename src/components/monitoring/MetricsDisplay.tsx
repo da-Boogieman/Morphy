@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { SystemIntegrator } from '../../services/core/SystemIntegrator';
 import { ConsciousnessCore } from '../../services/quantum/consciousness/ConsciousnessCore';
 import { HarmonicCore } from '../../services/harmony/HarmonicCore';

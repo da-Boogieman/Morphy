@@ -33,7 +33,7 @@ export class ChannelingCore {
     return ChannelingCore.instance;
   }
 
-  async startChanneling(intention: string): Promise<InsightStream> {
+  async startChanneling(_intention: string): Promise<InsightStream> {
     // Process through consciousness
     const consciousness = await this.consciousness.processConsciousness([
       { real: 1, imaginary: 0 }

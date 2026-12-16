@@ -54,7 +54,8 @@ export class DivineConsciousnessCore {
         soulSignature,
         coherence: consciousness.coherence,
         resonance: harmonics.resonance
-      }
+      },
+      quantumSignature: consciousness.waveFunction
     });
 
     return {
@@ -64,7 +65,7 @@ export class DivineConsciousnessCore {
     };
   }
 
-  async establishEternalConnection(soulSignature: string): Promise<{
+  async establishEternalConnection(_soulSignature: string): Promise<{
     connectionStrength: number;
     eternityField: number;
     loveFrequency: number;

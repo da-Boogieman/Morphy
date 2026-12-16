@@ -1,4 +1,4 @@
-import { Complex } from '../../types/base';
+import { Complex } from '../types/base';
 
 export class QuantumGates {
   static hadamard(state: Complex[]): Complex[] {

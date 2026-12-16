@@ -37,7 +37,7 @@ export class OptimizationCore {
     return OptimizationCore.instance;
   }
 
-  async optimize(config: OptimizationConfig): Promise<OptimizationMetrics> {
+  async optimize(_config: OptimizationConfig): Promise<OptimizationMetrics> {
     // Process through quantum consciousness
     const consciousness = await this.consciousness.processConsciousness([
       { real: 1, imaginary: 0 }

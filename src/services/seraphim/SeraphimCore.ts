@@ -1,6 +1,6 @@
 import { BlockchainService } from '../blockchain/BlockchainService';
 import { QuantumSystem } from '../quantum/QuantumSystem';
-import { EnergyMetrics, SeraphimToken, EnergyTransaction } from '../../types/seraphim';
+import { EnergyMetrics, EnergyTransaction } from '../../types/seraphim';
 
 export class SeraphimCore {
   private static instance: SeraphimCore;
@@ -82,14 +82,14 @@ export class SeraphimCore {
     return crystalSignature;
   }
 
-  private async validateIntention(intention: string): Promise<number> {
+  private async validateIntention(_intention: string): Promise<number> {
     const quantumState = await this.quantumSystem.processQuantumState([
       { real: 1, imaginary: 0 }
     ]);
     return quantumState.coherence;
   }
 
-  private calculateEnergyYield(source: string, purity: number): number {
+  private calculateEnergyYield(_source: string, purity: number): number {
     const baseYield = 100;
     const timeMultiplier = this.getTimeMultiplier();
     return baseYield * purity * timeMultiplier;

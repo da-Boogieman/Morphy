@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useSecurity } from '../../../hooks/useSecurity';
 import { useSkeletonKey } from '../../../hooks/useSkeletonKey';
 
@@ -9,8 +9,7 @@ export function SecurityInterface() {
   const { 
     token, 
     error: securityError, 
-    generateToken, 
-    validateAccess 
+    generateToken 
   } = useSecurity();
   
   const { 

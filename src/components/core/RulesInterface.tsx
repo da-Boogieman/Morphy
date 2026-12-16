@@ -1,12 +1,10 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useCollectiveConsciousness } from '../../hooks/useCollectiveConsciousness';
-import { useSkeletonKey } from '../../hooks/useSkeletonKey';
 
 export function RulesInterface() {
   const [rules, setRules] = useState<string>('');
   const [newRule, setNewRule] = useState<string>('');
-  const { accessKnowledge, contributeInsight } = useCollectiveConsciousness();
-  const { validateKey } = useSkeletonKey();
+  const { contributeInsight } = useCollectiveConsciousness();
 
   useEffect(() => {
     loadRules();

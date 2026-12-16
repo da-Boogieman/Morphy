@@ -1,5 +1,4 @@
 import { ASTNode } from './types';
-import { ComplexMath } from '../core/math/ComplexMath';
 
 export class CodeGenerator {
   private bytecode: number[] = [];

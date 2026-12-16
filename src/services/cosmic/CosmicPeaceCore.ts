@@ -1,12 +1,10 @@
 import { ConsciousnessCore } from '../quantum/consciousness/ConsciousnessCore';
 import { EarthCore } from '../earth/EarthCore';
-import { AkashicCore } from '../akashic/AkashicCore';
 
 export class CosmicPeaceCore {
   private static instance: CosmicPeaceCore;
   private consciousness: ConsciousnessCore;
   private earthCore: EarthCore;
-  private akashic: AkashicCore;
   
   private harmonicFrequencies = {
     love: 528,
@@ -18,7 +16,6 @@ export class CosmicPeaceCore {
   private constructor() {
     this.consciousness = ConsciousnessCore.getInstance();
     this.earthCore = EarthCore.getInstance();
-    this.akashic = AkashicCore.getInstance();
   }
 
   static getInstance(): CosmicPeaceCore {
@@ -39,7 +36,7 @@ export class CosmicPeaceCore {
     };
   }
 
-  async amplifyPeace(intention: string) {
+  async amplifyPeace(_intention: string) {
     const quantumState = await this.consciousness.processConsciousness([
       { real: 1, imaginary: 0 }
     ]);

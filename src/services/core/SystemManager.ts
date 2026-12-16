@@ -1,24 +1,16 @@
-import { MorphyCore } from './MorphyCore';
 import { QuantumSystem } from '../quantum/QuantumSystem';
 import { EarthCore } from '../earth/EarthCore';
-import { SeraphimCore } from '../seraphim/SeraphimCore';
 import { AkashicCore } from '../akashic/AkashicCore';
 import type { SystemConfig, SystemMetrics } from '../../types/core';
 
 export class SystemManager {
   private static instance: SystemManager;
-  private config: SystemConfig;
-  private morphyCore: MorphyCore;
   private quantumSystem: QuantumSystem;
   private earthCore: EarthCore;
-  private seraphimCore: SeraphimCore;
   private akashicCore: AkashicCore;
 
   private constructor(config: SystemConfig) {
-    this.config = config;
-    this.morphyCore = MorphyCore.getInstance();
     this.earthCore = EarthCore.getInstance();
-    this.seraphimCore = SeraphimCore.getInstance();
     this.akashicCore = AkashicCore.getInstance();
     
     this.quantumSystem = new QuantumSystem(

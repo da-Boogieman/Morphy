@@ -1,4 +1,3 @@
-import React from 'react';
 import { useInternalComputer } from '../../hooks/useInternalComputer';
 
 export function ServerStatus() {

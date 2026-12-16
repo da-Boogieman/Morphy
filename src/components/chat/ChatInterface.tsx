@@ -1,8 +1,6 @@
-import React, { useState, useEffect } from 'react';
-import { useAuth } from '../../context/AuthContext';
+import { useState, useEffect } from 'react';
 import { ConsciousnessIntegrationBridge } from '../../services/quantum/consciousness/ConsciousnessIntegrationBridge';
 import { AkashicCore } from '../../services/akashic/AkashicCore';
-import { SeraphimCore } from '../../services/seraphim/SeraphimCore';
 
 interface Message {
   id: string;
@@ -16,11 +14,9 @@ export function ChatInterface() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
   const [intentLevel, setIntentLevel] = useState(0);
-  const { user } = useAuth();
   
   const consciousness = ConsciousnessIntegrationBridge.getInstance();
   const akashic = AkashicCore.getInstance();
-  const seraphim = SeraphimCore.getInstance();
 
   useEffect(() => {
     // Initialize systems

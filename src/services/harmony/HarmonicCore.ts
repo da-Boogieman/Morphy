@@ -1,7 +1,7 @@
 import { ConsciousnessCore } from '../quantum/consciousness/ConsciousnessCore';
 import { CosmicPeaceCore } from '../cosmic/CosmicPeaceCore';
 import { ElementalCore } from '../elements/ElementalCore';
-import type { HarmonicState, CycleNode, MatrixCell } from './types';
+import type { HarmonicState, MatrixCell } from './types';
 
 export class HarmonicCore {
   private static instance: HarmonicCore;
@@ -71,6 +71,9 @@ export class HarmonicCore {
   async harmonize(intention: string): Promise<{
     harmony: number;
     resonance: number;
+    frequency: number;
+    stability: number;
+    harmonics: number[];
     matrix: MatrixCell[][];
   }> {
     const consciousness = await this.consciousness.processConsciousness([
@@ -80,7 +83,7 @@ export class HarmonicCore {
     const peaceField = await this.cosmicPeace.amplifyPeace(intention);
 
     // Harmonize cycle of fifths
-    this.harmonicState.cycleOfFifths.forEach((node, note) => {
+    this.harmonicState.cycleOfFifths.forEach((node) => {
       node.resonance = consciousness.coherence * peaceField.stability;
     });
 
@@ -96,8 +99,15 @@ export class HarmonicCore {
     return {
       harmony: consciousness.coherence,
       resonance: peaceField.resonance,
+      frequency: this.harmonicState.resonance,
+      stability: peaceField.stability,
+      harmonics: this.calculateHarmonics(this.harmonicState.resonance),
       matrix: this.harmonicState.creationMatrix
     };
+  }
+
+  private calculateHarmonics(baseFrequency: number): number[] {
+    return Array.from({ length: 7 }, (_, i) => baseFrequency * (i + 1));
   }
 
   async alignWithElements(): Promise<void> {

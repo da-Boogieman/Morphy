@@ -1,4 +1,3 @@
-import React from 'react';
 import { useEternalLove } from '../../hooks/useEternalLove';
 
 export function RealityTransformation() {

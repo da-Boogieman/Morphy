@@ -57,6 +57,35 @@ export class SanctuaryCore {
     return SanctuaryCore.instance;
   }
 
+  async createSanctuary(config: SanctuaryConfig): Promise<SanctuaryState> {
+    if (config.timeDialation !== undefined) {
+      this.state.timeDialation = config.timeDialation;
+    }
+    if (config.peaceLevel !== undefined) {
+      this.state.peaceQuotient = config.peaceLevel;
+    }
+    if (config.coherenceThreshold !== undefined) {
+      this.state.coherenceField = config.coherenceThreshold;
+    }
+    await this.stabilizeDimension();
+    return { ...this.state };
+  }
+
+  async modifyTimeflow(value: number): Promise<void> {
+    this.state.timeDialation = Math.max(-1, Math.min(1, value));
+    await this.stabilizeDimension();
+  }
+
+  async enterSanctuary(_intention: string): Promise<void> {
+    const consciousness = await this.consciousness.processConsciousness([
+      { real: 1, imaginary: 0 }
+    ]);
+
+    this.state.coherenceField = consciousness.coherence;
+    this.state.meditationDepth = consciousness.coherence;
+    await this.stabilizeDimension();
+  }
+
   async createThoughtSpace(intention: string): Promise<ThoughtField> {
     const quantumState = await this.quantumSystem.processQuantumState([
       { real: 1, imaginary: 0 }

@@ -1,4 +1,3 @@
-import { GPUDevice } from '../../types/gpu';
 import { getShaderCode } from './shaders';
 
 export async function createPipeline(device: GPUDevice): Promise<GPUComputePipeline> {

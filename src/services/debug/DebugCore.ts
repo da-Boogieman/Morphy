@@ -27,7 +27,7 @@ export class DebugCore {
       this.handleError(error);
     });
 
-    window.onerror = (message, source, lineno, colno, error) => {
+    window.onerror = (message, _source, _lineno, _colno, error) => {
       this.handleError(error || message);
     };
 

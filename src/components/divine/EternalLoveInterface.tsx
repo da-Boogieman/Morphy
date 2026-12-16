@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useEternalLove } from '../../hooks/useEternalLove';
 import { TrainingProgress } from './TrainingProgress';
 

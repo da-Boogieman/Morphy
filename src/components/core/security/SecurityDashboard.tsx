@@ -1,4 +1,3 @@
-import React from 'react';
 import { useSecurityManager } from '../../../hooks/useSecurityManager';
 import { useDefense } from '../../../hooks/useDefense';
 import { useFailsafe } from '../../../hooks/useFailsafe';
@@ -26,9 +25,9 @@ export function SecurityDashboard() {
           <h3 className="text-lg font-semibold mb-2">Defense Systems</h3>
           {defenseStatus && (
             <div className="space-y-2">
-              <p>Active Defenses: {defenseStatus.activeDefenses}</p>
-              <p>Total Strength: {(defenseStatus.totalStrength * 100).toFixed(1)}%</p>
-              <p>Integrity: {(defenseStatus.integrityLevel * 100).toFixed(1)}%</p>
+              <p>Active Defenses: {defenseStatus.layers.filter(l => l.active).length}</p>
+              <p>Total Strength: {(defenseStatus.integrity * 100).toFixed(1)}%</p>
+              <p>Integrity: {(defenseStatus.integrity * 100).toFixed(1)}%</p>
             </div>
           )}
         </div>

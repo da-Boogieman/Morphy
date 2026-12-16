@@ -45,7 +45,7 @@ export class QubitManager {
     const qubit = this.qubits.get(qubitId);
     if (!qubit) return false;
 
-    const [zero, one] = qubit;
+    const [zero] = qubit;
     const zeroProb = zero.real * zero.real + zero.imaginary * zero.imaginary;
     const measurement = Math.random() <= zeroProb;
 

@@ -65,7 +65,7 @@ export class AncientWisdomCore {
       return {
         wisdom: knowledge[0].content,
         source: knowledge[0].type,
-        frequency: knowledge[0].frequency,
+        frequency: knowledge[0].frequency ?? 0,
         power: knowledge[0].relevance
       };
     }

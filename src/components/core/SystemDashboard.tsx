@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { MorphyCore } from '../../services/core/MorphyCore';
 import { SystemMonitor } from '../system/SystemMonitor';
 import { QuantumVisualizer } from '../quantum/QuantumVisualizer';
@@ -25,7 +25,7 @@ export function SystemDashboard() {
       <div className="col-span-12 bg-white/5 rounded-lg p-6 backdrop-blur-lg">
         <h2 className="text-2xl font-bold mb-4 text-white">System Overview</h2>
         <div className="grid grid-cols-4 gap-4">
-          {metrics && Object.entries(metrics).map(([key, value]) => (
+          {metrics && (Object.entries(metrics) as [string, any][]).map(([key, value]) => (
             <div key={key} className="bg-white/10 rounded-lg p-4">
               <h3 className="text-lg font-medium text-white/80 mb-2">
                 {key.charAt(0).toUpperCase() + key.slice(1)}

@@ -133,7 +133,7 @@ export class VirtualMachine {
         break;
 
       case 'load':
-        const value = this.memory.get(instruction.address);
+        const value = this.memory.get(String(instruction.address));
         if (value === undefined) {
           throw new Error(`Undefined variable: ${instruction.address}`);
         }
@@ -141,11 +141,11 @@ export class VirtualMachine {
         break;
 
       case 'store':
-        this.memory.set(instruction.address, this.stack[--this.state.sp]);
+        this.memory.set(String(instruction.address), this.stack[--this.state.sp]);
         break;
 
       case 'call': {
-        const func = this.memory.get(instruction.address);
+        const func = this.memory.get(String(instruction.address));
         if (typeof func !== 'function') {
           throw new Error(`Not a function: ${instruction.address}`);
         }

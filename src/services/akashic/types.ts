@@ -1,6 +1,8 @@
+import type { Complex } from '../../types/quantum';
+
 export interface AkashicRecord {
   id: string;
-  type: 'wisdom' | 'knowledge' | 'experience' | 'prophecy';
+  type: 'wisdom' | 'knowledge' | 'experience' | 'prophecy' | 'message' | 'collective_insight' | 'divine_transcendence';
   content: string;
   timestamp: number;
   dimension: string;
@@ -16,6 +18,9 @@ export interface KnowledgeNode {
   relevance: number;
   path: string[];
   connections?: string[];
+  timestamp?: number;
+  frequency?: number;
+  metadata?: Record<string, any>;
 }
 
 export interface SearchQuery {

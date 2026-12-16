@@ -1,4 +1,3 @@
-import React from 'react';
 import { SystemProvider } from '../context/SystemContext';
 import { MorphyInterface } from './core/MorphyInterface';
 import { LoadingScreen } from './core/LoadingScreen';

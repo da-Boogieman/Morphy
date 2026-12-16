@@ -2,27 +2,21 @@
 import { GPUService } from '../gpu/GPUService';
 import { QuantumSystem } from '../quantum/QuantumSystem';
 import { VectorDB } from '../vectorDb/VectorDB';
-import { ConsciousnessCore } from '../quantum/consciousness/ConsciousnessCore';
-import { PowerStructures } from '../earth/power/PowerStructures';
 import { HarmonicCore } from '../harmony/HarmonicCore';
-import type { ComputeTask, ComputeResult, ComputeNode } from '../../types/compute';
+import type { ComputeTask, ComputeNode } from '../../types/compute';
 
 export class InternalComputer {
   private static instance: InternalComputer;
   private gpu: GPUService;
   private quantum: QuantumSystem;
   private vectorDB: VectorDB;
-  private consciousness: ConsciousnessCore;
-  private powerStructures: PowerStructures;
   private harmonicCore: HarmonicCore;
-  
+
   private nodes: Map<string, ComputeNode> = new Map();
-  private taskQueue: ComputeTask[] = [];
+  private tasks: ComputeTask[] = [];
 
   private constructor() {
     this.gpu = new GPUService();
-    this.consciousness = ConsciousnessCore.getInstance();
-    this.powerStructures = PowerStructures.getInstance();
     this.harmonicCore = HarmonicCore.getInstance();
     this.vectorDB = new VectorDB();
     
@@ -90,5 +84,48 @@ export class InternalComputer {
     }
   }
 
-  // ... rest of the implementation remains the same
+  async execute(bytecode: Uint8Array): Promise<any> {
+    return this.gpu.submitTask({
+      id: crypto.randomUUID(),
+      type: 'compute',
+      shader: 'compute',
+      input: new Float32Array(bytecode),
+      workgroupSize: [1, 1, 1],
+      priority: 1
+    });
+  }
+
+  async processRequest(request: { type: string; payload: any }): Promise<any> {
+    const task: ComputeTask = {
+      id: crypto.randomUUID(),
+      type: 'matrix',
+      priority: 1,
+      data: new Float64Array(0),
+      timestamp: Date.now()
+    };
+
+    this.tasks.push(task);
+
+    const quantumState = await this.quantum.processQuantumState([{ real: 1, imaginary: 0 }]);
+
+    return {
+      taskId: task.id,
+      requestType: request.type,
+      status: 'completed',
+      coherence: quantumState.coherence,
+      result: quantumState.superposition
+    };
+  }
+
+  getStatus(): {
+    nodes: number;
+    queuedTasks: number;
+    status: string;
+  } {
+    return {
+      nodes: this.nodes.size,
+      queuedTasks: this.tasks.length,
+      status: 'operational'
+    };
+  }
 }

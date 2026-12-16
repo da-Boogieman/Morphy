@@ -1,4 +1,3 @@
-import React from 'react';
 import { AdminControls } from './controls/AdminControls';
 import { QuantumVisualizer } from '../quantum/QuantumVisualizer';
 import { MetricsDisplay } from '../monitoring/MetricsDisplay';

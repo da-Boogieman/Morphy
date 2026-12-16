@@ -1,4 +1,3 @@
-import React from 'react';
 
 interface StatusItemProps {
   label: string;
@@ -23,7 +22,7 @@ function StatusItem({ label, value, color = 'blue' }: StatusItemProps) {
   );
 }
 
-export function SystemStatus({ systemState }: { systemState: any }) {
+export function SystemStatus({ systemState }: { systemState?: any }) {
   if (!systemState) {
     return (
       <div className="animate-pulse space-y-4">

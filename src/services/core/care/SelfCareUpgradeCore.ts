@@ -19,7 +19,7 @@ export class SelfCareUpgradeCore {
   }
 
   async initiateUpgrade(
-    type: 'wellness' | 'protection' | 'enhancement',
+    _type: 'wellness' | 'protection' | 'enhancement',
     intention: string
   ): Promise<{
     success: boolean;

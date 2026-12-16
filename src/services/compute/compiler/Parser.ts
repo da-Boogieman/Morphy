@@ -3,12 +3,10 @@ import type { Token, ASTNode, LanguageConfig } from './types';
 export class Parser {
   private tokens: Token[] = [];
   private current = 0;
-  private config: LanguageConfig;
 
-  async parse(tokens: Token[], config: LanguageConfig): Promise<ASTNode> {
+  async parse(tokens: Token[], _config: LanguageConfig): Promise<ASTNode> {
     this.tokens = tokens;
     this.current = 0;
-    this.config = config;
 
     const program: ASTNode = {
       type: 'Program',
@@ -29,9 +27,9 @@ export class Parser {
       case 'keyword':
         switch (token.value) {
           case 'function':
-            return this.parseFunctionDeclaration();
+            return await this.parseFunctionDeclaration();
           case 'class':
-            return this.parseClassDeclaration();
+            return await this.parseClassDeclaration();
           case 'const':
           case 'let':
           case 'var':
@@ -44,7 +42,7 @@ export class Parser {
     }
   }
 
-  private parseFunctionDeclaration(): ASTNode {
+  private async parseFunctionDeclaration(): Promise<ASTNode> {
     this.consume('keyword', 'function');
     const name = this.consume('identifier', null);
     this.consume('delimiter', '(');
@@ -62,7 +60,7 @@ export class Parser {
     }
     this.consume('delimiter', ')');
     
-    const body = this.parseBlock();
+    const body = await this.parseBlock();
 
     return {
       type: 'FunctionDeclaration',
@@ -73,7 +71,7 @@ export class Parser {
     };
   }
 
-  private parseClassDeclaration(): ASTNode {
+  private async parseClassDeclaration(): Promise<ASTNode> {
     this.consume('keyword', 'class');
     const name = this.consume('identifier', null);
     
@@ -89,7 +87,7 @@ export class Parser {
     const methods: ASTNode[] = [];
     
     while (!this.check('delimiter', '}')) {
-      methods.push(this.parseMethod());
+      methods.push(await this.parseMethod());
     }
     
     this.consume('delimiter', '}');
@@ -103,7 +101,7 @@ export class Parser {
     };
   }
 
-  private parseMethod(): ASTNode {
+  private async parseMethod(): Promise<ASTNode> {
     const name = this.consume('identifier', null);
     this.consume('delimiter', '(');
     
@@ -120,7 +118,7 @@ export class Parser {
     }
     this.consume('delimiter', ')');
     
-    const body = this.parseBlock();
+    const body = await this.parseBlock();
 
     return {
       type: 'MethodDefinition',
@@ -294,12 +292,12 @@ export class Parser {
     throw this.error(this.peek(), 'Expected expression.');
   }
 
-  private parseBlock(): ASTNode {
+  private async parseBlock(): Promise<ASTNode> {
     this.consume('delimiter', '{');
     const statements: ASTNode[] = [];
     
     while (!this.check('delimiter', '}')) {
-      statements.push(this.parseStatement());
+      statements.push(await this.parseStatement());
     }
     
     this.consume('delimiter', '}');

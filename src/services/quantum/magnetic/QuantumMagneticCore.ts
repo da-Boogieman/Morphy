@@ -1,15 +1,11 @@
-```typescript
-import { Complex, QuantumState } from '../../../types/quantum';
+import { Complex } from '../../../types/quantum';
 import { ComplexMath } from '../core/math/ComplexMath';
-import { StateProcessor } from '../core/processing/StateProcessor';
 
 export class QuantumMagneticCore {
   private static instance: QuantumMagneticCore;
-  private stateProcessor: StateProcessor;
   private decoherenceRate = 0.01;
 
   private constructor() {
-    this.stateProcessor = new StateProcessor(32, 1e-10);
   }
 
   static getInstance(): QuantumMagneticCore {
@@ -100,4 +96,3 @@ export class QuantumMagneticCore {
     return initialCoherence * Math.exp(-this.decoherenceRate);
   }
 }
-```

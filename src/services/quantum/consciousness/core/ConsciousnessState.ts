@@ -1,4 +1,4 @@
-import { Complex, QuantumState } from '../../../../types/quantum';
+import { QuantumState } from '../../../../types/quantum';
 import { ComplexMath } from '../../core/math/ComplexMath';
 
 export class ConsciousnessState {

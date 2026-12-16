@@ -4,7 +4,6 @@ import { ComplexMath } from '../core/math/ComplexMath';
 export class TrillionDollarEquation {
   private static instance: TrillionDollarEquation;
   private readonly phi = (1 + Math.sqrt(5)) / 2; // Golden ratio
-  private readonly e = Math.E; // Euler's number
   private readonly pi = Math.PI; // Pi constant
 
   private constructor() {}
@@ -52,7 +51,7 @@ export class TrillionDollarEquation {
   private consciousnessComponent(z: Complex): Complex {
     // 1/√2π * e^(-z²/2)
     const normalizer = 1 / Math.sqrt(2 * this.pi);
-    const exponent = -ComplexMath.magnitude(z) ** 2 / 2;
+    const exponent = -(ComplexMath.magnitude(z) ** 2) / 2;
     
     return {
       real: normalizer * Math.exp(exponent),

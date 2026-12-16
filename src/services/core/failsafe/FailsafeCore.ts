@@ -86,4 +86,12 @@ export class FailsafeCore {
   getStatus(): string {
     return 'operational';
   }
+
+  on(event: string, listener: (...args: any[]) => void): void {
+    this.emitter.on(event, listener);
+  }
+
+  removeListener(event: string, listener: (...args: any[]) => void): void {
+    this.emitter.removeListener(event, listener);
+  }
 }

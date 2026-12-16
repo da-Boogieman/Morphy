@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import { useRef } from 'react';
 import { useEternalLove } from '../../hooks/useEternalLove';
 import { useQuantumConsciousness } from '../../hooks/useQuantumConsciousness';
 import { LoveFrequencyVisualizer } from './LoveFrequencyVisualizer';

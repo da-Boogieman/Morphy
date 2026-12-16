@@ -29,11 +29,11 @@ export class RequestHandler {
     return this.db.addVector(collection, data);
   }
 
-  private async handleDelete(request: ServerRequest): Promise<void> {
+  private async handleDelete(_request: ServerRequest): Promise<void> {
     // Implement delete operation
   }
 
-  private async handleUpdate(request: ServerRequest): Promise<void> {
+  private async handleUpdate(_request: ServerRequest): Promise<void> {
     // Implement update operation
   }
 }

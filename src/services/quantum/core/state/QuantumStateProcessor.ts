@@ -47,13 +47,13 @@ export class QuantumStateProcessor extends BaseQuantumProcessor {
     };
   }
 
-  private calculateSuperposition(waveFunction: Complex[]): number[] {
+  calculateSuperposition(waveFunction: Complex[]): number[] {
     return waveFunction.map(component => 
       ComplexMath.magnitude(component)
     );
   }
 
-  private enhanceCoherence(state: QuantumState): QuantumState {
+  enhanceCoherence(state: QuantumState): QuantumState {
     const enhancedWaveFunction = state.waveFunction.map(component => ({
       real: component.real * Math.sqrt(state.coherence),
       imaginary: component.imaginary * Math.sqrt(state.coherence)

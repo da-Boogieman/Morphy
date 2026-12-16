@@ -31,9 +31,9 @@ export class ConsciousnessIntegrationBridge {
   }
 
   async initiateTransformation(
-    sessionId: string,
-    intention: string,
-    transformationType: string
+    _sessionId: string,
+    _intention: string,
+    _transformationType: string
   ): Promise<{
     status: {
       isStable: boolean;

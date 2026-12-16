@@ -1,23 +1,14 @@
 import { SeraphimTokenManager } from '../token/SeraphimToken';
-import { BlockchainService } from '../../blockchain/BlockchainService';
 import { QuantumSystem } from '../../quantum/QuantumSystem';
 import type { EnergyMetrics } from '../../../types/seraphim';
 
 export class UniversalCurrencyCore {
   private static instance: UniversalCurrencyCore;
   private tokenManager: SeraphimTokenManager;
-  private blockchain: BlockchainService;
   private quantumSystem: QuantumSystem;
 
   private constructor() {
     this.tokenManager = SeraphimTokenManager.getInstance();
-    this.blockchain = new BlockchainService({
-      difficulty: 4,
-      blockTime: 60000,
-      maxBlockSize: 1000000,
-      quantumResistance: 0.95
-    });
-    
     this.quantumSystem = new QuantumSystem(
       8,
       {

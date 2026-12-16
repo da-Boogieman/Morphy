@@ -1,13 +1,10 @@
-import { Complex, QuantumOperation, QuantumResult } from '../../types/base';
+import { Complex, QuantumOperation, QuantumResult } from '../types/base';
 import { ComplexMath } from '../math/ComplexMath';
 
 export class StateProcessor {
-  private dimensions: number;
-  private tolerance: number;
-
   constructor(dimensions: number, tolerance: number = 1e-10) {
-    this.dimensions = dimensions;
-    this.tolerance = tolerance;
+    void dimensions;
+    void tolerance;
   }
 
   processState(state: Complex[], operations: QuantumOperation[]): QuantumResult {
@@ -41,7 +38,7 @@ export class StateProcessor {
     }));
   }
 
-  private measure(state: Complex[], target: number[]): boolean {
+  private measure(state: Complex[], _target: number[]): boolean {
     const probability = this.calculateProbability(state);
     return Math.random() < probability;
   }

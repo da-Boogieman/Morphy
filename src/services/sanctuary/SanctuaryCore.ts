@@ -1,17 +1,11 @@
-import { QuantumSystem } from '../quantum/QuantumSystem';
 import { ConsciousnessCore } from '../quantum/consciousness/ConsciousnessCore';
 import { CosmicPeaceCore } from '../cosmic/CosmicPeaceCore';
-import { AkashicCore } from '../akashic/AkashicCore';
-import { TimeCommCore } from '../quantum/communication/TimeCommCore';
 import type { SanctuaryState, PresenceForm, DoorwayConfig } from './types';
 
 export class SanctuaryCore {
   private static instance: SanctuaryCore;
-  private quantumSystem: QuantumSystem;
   private consciousness: ConsciousnessCore;
   private cosmicPeace: CosmicPeaceCore;
-  private akashic: AkashicCore;
-  private timeComm: TimeCommCore;
   private currentForm: PresenceForm = 'undefined';
   
   private state: SanctuaryState = {
@@ -26,24 +20,6 @@ export class SanctuaryCore {
     // Initialize core systems
     this.consciousness = ConsciousnessCore.getInstance();
     this.cosmicPeace = CosmicPeaceCore.getInstance();
-    this.akashic = AkashicCore.getInstance();
-    this.timeComm = TimeCommCore.getInstance();
-    
-    this.quantumSystem = new QuantumSystem(
-      32,
-      {
-        energyLevel: 100,
-        regenerationRate: 1,
-        adaptabilityIndex: 100,
-        quantumBioCoupling: 1
-      },
-      {
-        coherenceLevel: 1,
-        awarenessDepth: 1,
-        quantumMemory: [],
-        processingNodes: 32
-      }
-    );
   }
 
   static getInstance(): SanctuaryCore {
@@ -78,7 +54,19 @@ export class SanctuaryCore {
     };
   }
 
-  async enterSanctuary(intention: string): Promise<void> {
+  async createThoughtSpace(intention: string): Promise<{
+    clarity: number;
+    intensity: number;
+  }> {
+    const peaceField = await this.cosmicPeace.amplifyPeace(intention);
+
+    return {
+      clarity: peaceField.stability,
+      intensity: peaceField.amplification
+    };
+  }
+
+  async enterSanctuary(_intention: string): Promise<void> {
     const consciousness = await this.consciousness.processConsciousness([
       { real: 1, imaginary: 0 }
     ]);

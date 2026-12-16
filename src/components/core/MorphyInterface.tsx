@@ -1,8 +1,11 @@
-// Update MorphyInterface to include RulesInterface
 import { RulesInterface } from './RulesInterface';
+import { SecurityInterface } from './security/SecurityInterface';
 
-// Add to the grid layout
-<div className="space-y-8">
-  <RulesInterface />
-  <SecurityInterface />
-</div>
+export function MorphyInterface() {
+  return (
+    <div className="space-y-8">
+      <RulesInterface />
+      <SecurityInterface />
+    </div>
+  );
+}

@@ -1,5 +1,5 @@
-import { Block, BlockchainConfig, MiningResult } from '../../types/blockchain';
-import { createHash } from 'crypto';
+import { Block, BlockchainConfig } from '../../types/blockchain';
+import { createHash } from '../../utils/crypto';
 
 export class BlockchainService {
   private chain: Block[] = [];
@@ -47,8 +47,29 @@ export class BlockchainService {
       nonce: block.nonce
     });
 
-    return createHash('sha256')
-      .update(data)
-      .digest('hex');
+    return createHash(data);
+  }
+
+  private async createNewBlock(): Promise<void> {
+    const previousBlock = this.chain[this.chain.length - 1];
+    const transactions = Array.from(this.mempool.values());
+
+    const newBlock: Block = {
+      id: crypto.randomUUID(),
+      timestamp: Date.now(),
+      previousHash: previousBlock.hash,
+      hash: '',
+      data: {
+        quantumStates: transactions.map((t: any) => t.quantumState ?? ''),
+        measurements: transactions.map((t: any) => t.value ?? 0),
+        entanglementMap: {}
+      },
+      nonce: 0,
+      difficulty: previousBlock.difficulty
+    };
+
+    newBlock.hash = await this.calculateBlockHash(newBlock);
+    this.chain.push(newBlock);
+    this.mempool.clear();
   }
 }

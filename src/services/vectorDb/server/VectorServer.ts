@@ -64,7 +64,7 @@ export class VectorServer {
     }
   }
 
-  private async handleRequest(request: ServerRequest): Promise<void> {
+  async handleRequest(request: ServerRequest): Promise<void> {
     try {
       const startTime = Date.now();
       await this.requestHandler.handle(request);
@@ -72,7 +72,8 @@ export class VectorServer {
       this.metrics.collect({
         type: 'request',
         duration: Date.now() - startTime,
-        operation: request.type
+        operation: request.type,
+        timestamp: Date.now()
       });
     } catch (error) {
       this.handleError(error);

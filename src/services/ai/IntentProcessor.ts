@@ -1,4 +1,3 @@
-import { Complex } from '../../types/quantum';
 import { ConsciousnessCore } from '../quantum/consciousness/ConsciousnessCore';
 import { AkashicCore } from '../akashic/AkashicCore';
 

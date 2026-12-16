@@ -1,19 +1,11 @@
-import { BlockchainService } from '../../blockchain/BlockchainService';
 import type { Block, SeraphimToken } from '../../../types/seraphim';
 
 export class SeraphimBlockchain {
   private static instance: SeraphimBlockchain;
-  private blockchain: BlockchainService;
   private blocks: Block[] = [];
   private mempool: Map<string, SeraphimToken> = new Map();
 
   private constructor() {
-    this.blockchain = new BlockchainService({
-      difficulty: 4,
-      blockTime: 60000,
-      maxBlockSize: 1000000,
-      quantumResistance: 0.95
-    });
     this.initializeGenesisBlock();
   }
 

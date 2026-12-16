@@ -1,6 +1,5 @@
 import { QuantumSystem } from '../quantum/QuantumSystem';
 import { EarthCore } from '../earth/EarthCore';
-import { SeraphimCore } from '../seraphim/SeraphimCore';
 import { AkashicCore } from '../akashic/AkashicCore';
 import { ElementalCore } from '../elements/ElementalCore';
 import { HarmonicCore } from '../harmony/HarmonicCore';
@@ -11,7 +10,6 @@ export class SystemIntegrator {
   private static instance: SystemIntegrator;
   private quantumSystem: QuantumSystem;
   private earthCore: EarthCore;
-  private seraphimCore: SeraphimCore;
   private akashicCore: AkashicCore;
   private elementalCore: ElementalCore;
   private harmonicCore: HarmonicCore;
@@ -22,7 +20,6 @@ export class SystemIntegrator {
     this.consciousness = ConsciousnessCore.getInstance();
     this.harmonicCore = HarmonicCore.getInstance();
     this.earthCore = EarthCore.getInstance();
-    this.seraphimCore = SeraphimCore.getInstance();
     this.akashicCore = AkashicCore.getInstance();
     this.elementalCore = ElementalCore.getInstance();
     this.cosmicPeace = CosmicPeaceCore.getInstance();

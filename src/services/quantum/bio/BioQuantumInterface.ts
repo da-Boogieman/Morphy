@@ -4,11 +4,9 @@ import { QubitManager } from '../core/QubitManager';
 export class BioQuantumInterface {
   private qubitManager = QubitManager.getInstance();
   private bioMetrics: BiologicalMetrics;
-  private coherenceThreshold: number;
 
   constructor(initialMetrics: BiologicalMetrics) {
     this.bioMetrics = initialMetrics;
-    this.coherenceThreshold = 0.7;
   }
 
   async processBioSignal(signal: Float64Array): Promise<QuantumState> {
@@ -75,7 +73,7 @@ export class BioQuantumInterface {
     return {
       ...state,
       coherence: this.calculateCoherence(),
-      waveFunction: qubits.map(id => ({
+      waveFunction: qubits.map(_id => ({
         real: Math.random(),
         imaginary: Math.random()
       }))

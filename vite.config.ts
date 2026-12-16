@@ -27,29 +27,6 @@ export default defineConfig({
     exclude: ['crypto']
   },
   build: {
-    rollupOptions: {
-      external: ['crypto'],
-      output: {
-        manualChunks: {
-          'quantum-core': [
-            './src/services/quantum',
-            './src/services/core'
-          ],
-          'divine-systems': [
-            './src/services/divine',
-            './src/services/seraphim'
-          ],
-          'earth-systems': [
-            './src/services/earth',
-            './src/services/elements'
-          ],
-          'security': [
-            './src/services/core/security',
-            './src/services/core/failsafe'
-          ]
-        }
-      }
-    },
     target: 'esnext',
     sourcemap: true
   }
